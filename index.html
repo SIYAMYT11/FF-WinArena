@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="FF WinArena tournament অফিসিয়াল Android APK (36.54 MB) ডাউনলোড করুন। প্রতিদিন লাইভ ফ্রি ফায়ার টুর্নামেন্ট, ইনস্ট্যান্ট উইথড্র, রেফার বোনাস এবং ফ্রি গিফটস।">
+    <title>FF WinArena tournament — অফিসিয়াল অ্যাপ ডাউনলোড (APK)</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- SweetAlert2 -->
+    <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-material-ui/material-ui.min.css" rel="stylesheet">
+
+    <style>
+        /* ========================================
+           ROOT VARIABLES — Light Teal-Cyan-Mint Theme
+           ======================================== */
+        :root {
+            --bg-gradient: linear-gradient(155deg, #dcf1ff 0%, #e4ecff 45%, #e2f9f2 100%);
+            --bg-card: rgba(255, 255, 255, 0.90);
+            --bg-card-strong: rgba(255, 255, 255, 0.96);
+            --primary: #0f766e;
+            --primary-dark: #0d5e58;
+            --primary-light: #ccfbf1;
+            --primary-grad: linear-gradient(135deg, #0f766e 0%, #14b8a6 55%, #06b6d4 100%);
+            --cyan-grad: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
+            --emerald-grad: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            --amber-grad: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+            --purple-grad: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
+            --text-dark: #0f172a;
+            --text-body: #334155;
+            --text-gray: #64748b;
+            --border: rgba(226, 232, 240, 0.92);
+            --radius-lg: 26px;
+            --radius-md: 18px;
+            --shadow-card: 0 12px 34px rgba(15, 23, 42, 0.065);
+            --shadow-hover: 0 20px 44px rgba(15, 118, 110, 0.14);
+            --shadow-btn: 0 12px 28px rgba(15, 118, 110, 0.30);
+            --transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', 'Outfit', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            line-height: 1.65;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Scroll Progress Bar */
+        #scrollProgress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3.5px;
+            width: 0%;
+            background: var(--primary-grad);
+            z-index: 1200;
+            box-shadow: 0 0 12px rgba(20, 184, 166, 0.65);
+            transition: width 0.1s linear;
+        }
+
+        /* Animated Background Ambient Orbs */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(75px);
+            opacity: 0.42;
+            z-index: -1;
+            pointer-events: none;
+            animation: orbDrift 18s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 360px;
+            height: 360px;
+            background: #5eead4;
+            top: -80px;
+            left: -90px;
+        }
+
+        .orb-2 {
+            width: 420px;
+            height: 420px;
+            background: #7dd3fc;
+            top: 38%;
+            right: -130px;
+            animation-delay: -6s;
+            animation-duration: 22s;
+        }
+
+        .orb-3 {
+            width: 320px;
+            height: 320px;
+            background: #a7f3d0;
+            bottom: -90px;
+            left: 25%;
+            animation-delay: -11s;
+            animation-duration: 20s;
+        }
+
+        @keyframes orbDrift {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(32px, 24px) scale(1.08); }
+            100% { transform: translate(-24px, -28px) scale(0.95); }
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========================================
+           BUTTON ANIMATIONS (POP-TOP, SHINE & RIPPLE)
+           ======================================== */
+        .btn-anim {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            transform: translateY(0) scale(1);
+        }
+
+        .btn-anim:hover {
+            transform: translateY(-3px) scale(1.015);
+        }
+
+        .btn-anim:active {
+            transform: translateY(1px) scale(0.95);
+        }
+
+        .btn-shine::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+            transform: skewX(-22deg);
+            animation: shineSweep 3.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shineSweep {
+            0%, 55% { left: -75%; }
+            100% { left: 135%; }
+        }
+
+        .ripple-wave {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: rippleEffect 0.6s linear;
+            background: rgba(255, 255, 255, 0.45);
+            pointer-events: none;
+        }
+
+        @keyframes rippleEffect {
+            to {
+                transform: scale(4.2);
+                opacity: 0;
+            }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px) scale(0.98);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(0.6deg); }
+        }
+
+        @keyframes badgeBob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+            50% { box-shadow: 0 0 0 11px rgba(16, 185, 129, 0); }
+        }
+
+        @keyframes ctaPulse {
+            0%, 100% { box-shadow: 0 12px 28px rgba(15, 118, 110, 0.30), 0 0 0 0 rgba(20, 184, 166, 0.32); }
+            50% { box-shadow: 0 14px 32px rgba(15, 118, 110, 0.38), 0 0 0 10px rgba(20, 184, 166, 0); }
+        }
+
+        @keyframes bounceArrow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(5px); }
+        }
+
+        @keyframes gradMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ========================================
+           STICKY NAVBAR
+           ======================================== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.80);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--text-dark);
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: var(--primary-grad);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 1.25rem;
+            box-shadow: 0 8px 18px rgba(15, 118, 110, 0.28);
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .brand:hover .brand-logo {
+            transform: rotate(-8deg) scale(1.06);
+        }
+
+        .brand span small {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.6px;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-body);
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2.5px;
+            border-radius: 999px;
+            background: var(--primary-grad);
+            transition: width 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--primary-grad);
+            background-size: 180% 180%;
+            animation: gradMove 6s ease infinite;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 18px rgba(15, 118, 110, 0.26);
+            white-space: nowrap;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            font-size: 1.12rem;
+            cursor: pointer;
+        }
+
+        /* ========================================
+           HERO SECTION
+           ======================================== */
+        .hero {
+            padding: 46px 0 36px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.18fr 0.82fr;
+            gap: 38px;
+            align-items: center;
+        }
+
+        .version-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid #99f6e4;
+            color: var(--primary);
+            padding: 7px 15px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 16px rgba(15, 118, 110, 0.08);
+        }
+
+        .dot-live {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #10b981;
+            animation: pulseGlow 1.9s infinite;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.05rem, 4.3vw, 3.2rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(120deg, #0f766e, #14b8a6, #0284c7, #0f766e);
+            background-size: 240% 240%;
+            animation: gradMove 5s ease infinite;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p.subtitle {
+            font-size: 1.06rem;
+            color: var(--text-body);
+            margin-bottom: 24px;
+            max-width: 580px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .btn-download-main {
+            background: var(--primary-grad);
+            background-size: 180% 180%;
+            animation: gradMove 6s ease infinite, ctaPulse 2.8s ease-in-out infinite;
+            color: #fff;
+            border: none;
+            padding: 15px 28px;
+            border-radius: 17px;
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-download-main .btn-sub {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 600;
+            opacity: 0.92;
+            font-family: 'Outfit', sans-serif;
+            text-align: left;
+            line-height: 1.15;
+        }
+
+        .btn-download-main .btn-label {
+            display: block;
+            text-align: left;
+            line-height: 1.2;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--primary);
+            border: 1.5px solid #99f6e4;
+            padding: 15px 22px;
+            border-radius: 17px;
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+        }
+
+        .trust-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 0.89rem;
+            font-weight: 600;
+            color: var(--text-gray);
+        }
+
+        .trust-row span {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .trust-row i {
+            color: #059669;
+        }
+
+        /* Hero Phone Mockup with Floating Badges */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            position: relative;
+            padding: 16px 0;
+        }
+
+        .float-chip {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #fff;
+            border-radius: 15px;
+            padding: 9px 13px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            z-index: 5;
+            backdrop-filter: blur(8px);
+            animation: badgeBob 4.2s ease-in-out infinite;
+        }
+
+        .float-chip .chip-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-size: 0.86rem;
+        }
+
+        .chip-top-left {
+            top: 34px;
+            left: -4px;
+            animation-delay: -0.8s;
+        }
+
+        .chip-bottom-right {
+            bottom: 42px;
+            right: -6px;
+            animation-delay: -2.1s;
+        }
+
+        .chip-mid-right {
+            top: 46%;
+            right: -18px;
+            animation-delay: -1.4s;
+        }
+
+        .phone-frame {
+            width: 284px;
+            background: #0f172a;
+            border-radius: 38px;
+            padding: 10px;
+            box-shadow: 0 28px 65px rgba(15, 23, 42, 0.24);
+            animation: floatSlow 5.2s ease-in-out infinite;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        .phone-screen {
+            background: linear-gradient(160deg, #e0f2fe 0%, #eff6ff 52%, #ecfdf5 100%);
+            border-radius: 30px;
+            padding: 16px 14px 14px;
+            min-height: 465px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .phone-notch {
+            width: 82px;
+            height: 18px;
+            background: #0f172a;
+            border-radius: 999px;
+            margin: 0 auto 2px;
+        }
+
+        .mock-header {
+            background: #fff;
+            border-radius: 14px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+
+        .mock-title {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .mock-wallet {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+
+        .mock-banner {
+            background: var(--primary-grad);
+            background-size: 180% 180%;
+            animation: gradMove 5s ease infinite;
+            color: #fff;
+            border-radius: 16px;
+            padding: 14px;
+        }
+
+        .mock-banner h4 {
+            font-size: 0.92rem;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .mock-banner p {
+            font-size: 0.74rem;
+            opacity: 0.92;
+        }
+
+        .mock-match {
+            background: #fff;
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 5px 15px rgba(15, 23, 42, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .phone-frame:hover .mock-match {
+            transform: scale(1.015);
+        }
+
+        .mock-match-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .mock-badge {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: #ccfbf1;
+            color: #0f766e;
+        }
+
+        .mock-badge.free {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .mock-match h5 {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .mock-prizes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 9px;
+        }
+
+        .mock-prize-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 5px;
+            text-align: center;
+            font-size: 0.68rem;
+            color: var(--text-gray);
+        }
+
+        .mock-prize-box strong {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+            color: var(--text-dark);
+        }
+
+        .mock-join-btn {
+            width: 100%;
+            background: var(--primary-grad);
+            color: #fff;
+            border: none;
+            padding: 7px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* Scroll Hint */
+        .scroll-hint {
+            text-align: center;
+            margin: 6px 0 18px;
+            color: var(--primary);
+            font-size: 0.84rem;
+            font-weight: 700;
+            opacity: 0.85;
+        }
+
+        .scroll-hint i {
+            display: block;
+            font-size: 1rem;
+            margin-top: 2px;
+            animation: bounceArrow 1.8s ease-in-out infinite;
+        }
+
+        /* ========================================
+           STATS BAR
+           ======================================== */
+        .stats-bar {
+            margin: 6px 0 42px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid #fff;
+            border-radius: var(--radius-md);
+            padding: 22px 18px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: #99f6e4;
+        }
+
+        .stat-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            margin: 0 auto 10px;
+            display: grid;
+            place-items: center;
+            font-size: 1.2rem;
+            color: #fff;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+        }
+
+        .stat-card h3 {
+            font-family: 'Outfit', 'Hind Siliguri', sans-serif;
+            font-size: 1.38rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .stat-card p {
+            font-size: 0.86rem;
+            color: var(--text-gray);
+            font-weight: 600;
+        }
+
+        /* ========================================
+           SECTION HEADER
+           ======================================== */
+        section {
+            padding: 36px 0;
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 660px;
+            margin: 0 auto 30px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            border: 1px solid #99f6e4;
+        }
+
+        .section-head h2 {
+            font-size: clamp(1.55rem, 3vw, 2.15rem);
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .section-head p {
+            font-size: 0.98rem;
+            color: var(--text-gray);
+        }
+
+        /* ========================================
+           APP INFO CARD & CHECKSUM
+           ======================================== */
+        .info-card {
+            background: var(--bg-card-strong);
+            border: 1px solid #fff;
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+        }
+
+        .info-card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .info-item {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 15px;
+            transition: var(--transition);
+        }
+
+        .info-item:hover {
+            background: #f0fdfa;
+            border-color: #99f6e4;
+            transform: translateY(-2px);
+        }
+
+        .info-item span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .info-item strong {
+            font-size: 0.98rem;
+            color: var(--text-dark);
+            font-weight: 700;
+            font-family: 'Outfit', 'Hind Siliguri', sans-serif;
+            word-break: break-word;
+        }
+
+        .sha-box {
+            margin-top: 16px;
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+            border-radius: 14px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.82rem;
+        }
+
+        .sha-box code {
+            font-family: monospace;
+            font-size: 0.78rem;
+            color: var(--primary-dark);
+            word-break: break-all;
+        }
+
+        .btn-copy-sha {
+            background: #fff;
+            border: 1px solid #5eead4;
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .info-cta-strip {
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px dashed #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .info-cta-strip p {
+            font-size: 0.92rem;
+            color: var(--text-body);
+            font-weight: 600;
+        }
+
+        .info-cta-strip p i {
+            color: #059669;
+            margin-right: 6px;
+        }
+
+        /* ========================================
+           FEATURES GRID
+           ======================================== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid #fff;
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-grad);
+            opacity: 0;
+            transition: opacity 0.28s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: var(--shadow-hover);
+            border-color: #99f6e4;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            font-size: 1.32rem;
+            color: #fff;
+            margin-bottom: 14px;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .feature-card h3 {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 0.93rem;
+            color: var(--text-gray);
+        }
+
+        /* ========================================
+           MODES & STEPS
+           ======================================== */
+        .modes-grid, .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .mode-card, .step-card {
+            background: var(--bg-card);
+            border: 1px solid #fff;
+            border-radius: var(--radius-lg);
+            padding: 22px 20px;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+        }
+
+        .mode-card {
+            text-align: center;
+        }
+
+        .mode-card:hover, .step-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: #99f6e4;
+        }
+
+        .mode-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .mode-card h4, .step-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .mode-card p, .step-card p {
+            font-size: 0.89rem;
+            color: var(--text-gray);
+        }
+
+        .step-num {
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            background: var(--primary-grad);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.08rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 18px rgba(15, 118, 110, 0.24);
+        }
+
+        .install-tip {
+            margin-top: 20px;
+            background: #ecfeff;
+            border: 1px solid #a5f3fc;
+            color: #0e7490;
+            border-radius: 16px;
+            padding: 15px 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           RULES & FAIR PLAY
+           ======================================== */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .rule-box {
+            background: var(--bg-card);
+            border: 1px solid #fff;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+        }
+
+        .rule-box:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .rule-box h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.12rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--text-dark);
+        }
+
+        .rule-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .rule-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.93rem;
+            color: var(--text-body);
+        }
+
+        .rule-list li i {
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .rule-ok li i { color: #059669; }
+        .rule-warn li i { color: #dc2626; }
+
+        /* ========================================
+           PROMO BANNER
+           ======================================== */
+        .promo-banner {
+            background: linear-gradient(130deg, #0f766e 0%, #14b8a6 50%, #0284c7 100%);
+            background-size: 200% 200%;
+            animation: gradMove 8s ease infinite;
+            color: #fff;
+            border-radius: var(--radius-lg);
+            padding: 34px;
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 24px;
+            align-items: center;
+            box-shadow: 0 20px 46px rgba(15, 118, 110, 0.25);
+        }
+
+        .promo-banner h2 {
+            font-size: clamp(1.4rem, 2.6vw, 1.92rem);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .promo-banner p {
+            font-size: 0.98rem;
+            opacity: 0.95;
+            margin-bottom: 16px;
+        }
+
+        .pay-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pay-pill {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(6px);
+        }
+
+        .promo-cta-box {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.30);
+            border-radius: 20px;
+            padding: 22px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .promo-cta-box .big-bonus {
+            font-family: 'Outfit', 'Hind Siliguri', sans-serif;
+            font-size: 2.05rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .promo-cta-box small {
+            display: block;
+            font-size: 0.84rem;
+            opacity: 0.92;
+            margin-bottom: 14px;
+        }
+
+        .btn-white {
+            background: #fff;
+            color: var(--primary);
+            border: none;
+            padding: 13px 22px;
+            border-radius: 13px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+        }
+
+        /* ========================================
+           FAQ ACCORDION
+           ======================================== */
+        .faq-list {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid #fff;
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover, .faq-item.active {
+            border-color: #99f6e4;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 18px 20px;
+            text-align: left;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .faq-question i {
+            color: var(--primary);
+            transition: transform 0.28s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.34s ease;
+        }
+
+        .faq-answer p {
+            padding: 0 20px 18px;
+            font-size: 0.94rem;
+            color: var(--text-gray);
+        }
+
+        /* ========================================
+           FINAL CTA & FOOTER
+           ======================================== */
+        .final-cta {
+            text-align: center;
+            background: var(--bg-card-strong);
+            border: 1px solid #fff;
+            border-radius: var(--radius-lg);
+            padding: 40px 24px;
+            box-shadow: var(--shadow-card);
+            margin-top: 12px;
+        }
+
+        .final-cta h2 {
+            font-size: clamp(1.5rem, 3vw, 2.05rem);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .final-cta p {
+            color: var(--text-gray);
+            max-width: 580px;
+            margin: 0 auto 24px;
+            font-size: 0.98rem;
+        }
+
+        footer {
+            margin-top: 46px;
+            background: rgba(255, 255, 255, 0.88);
+            border-top: 1px solid var(--border);
+            padding: 32px 0 28px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr 0.8fr;
+            gap: 24px;
+            margin-bottom: 22px;
+        }
+
+        .footer-col h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .footer-col p {
+            font-size: 0.89rem;
+            color: var(--text-gray);
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            font-size: 0.9rem;
+            color: var(--text-body);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-gray);
+        }
+
+        /* Sticky Mobile Download Bar */
+        .mobile-sticky-bar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 990;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(14px);
+            padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+            border-top: 1px solid var(--border);
+            box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .sticky-app-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sticky-app-meta .mini-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: var(--primary-grad);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 1rem;
+        }
+
+        .sticky-app-meta strong {
+            display: block;
+            font-size: 0.88rem;
+            line-height: 1.2;
+        }
+
+        .sticky-app-meta span {
+            font-size: 0.74rem;
+            color: var(--text-gray);
+        }
+
+        /* ========================================
+           RESPONSIVE
+           ======================================== */
+        @media (max-width: 960px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero p.subtitle {
+                margin: 0 auto 24px;
+            }
+            .hero-actions, .trust-row {
+                justify-content: center;
+            }
+            .stats-grid, .info-grid, .modes-grid, .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .promo-banner, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .float-chip {
+                display: none;
+            }
+        }
+
+        @media (max-width: 680px) {
+            body {
+                padding-bottom: 72px;
+            }
+            .nav-links, .nav-cta {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: grid;
+                place-items: center;
+            }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: #fff;
+                padding: 18px 20px;
+                gap: 14px;
+                border-bottom: 1px solid var(--border);
+                box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+            }
+            .features-grid, .rules-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid, .info-grid, .modes-grid, .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .hero {
+                padding: 28px 0 22px;
+            }
+            .btn-download-main, .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+            .mobile-sticky-bar {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scrollProgress"></div>
+
+    <!-- Animated Ambient Background Orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <!-- ========================================
+         NAVBAR
+         ======================================== -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="brand">
+                <div class="brand-logo"><i class="fa-solid fa-trophy"></i></div>
+                <span>FF WinArena <small>Official Tournament App</small></span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#info">অ্যাপ তথ্য</a></li>
+                <li><a href="#features">বৈশিষ্ট্য</a></li>
+                <li><a href="#install">ইনস্টল গাইড</a></li>
+                <li><a href="#rules">নিয়মাবলী</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+
+            <button class="nav-cta btn-anim btn-shine" onclick="startApkDownload()">
+                <i class="fa-solid fa-download"></i> APK ডাউনলোড
+            </button>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========================================
+         HERO SECTION
+         ======================================== -->
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <div class="version-pill">
+                        <span class="dot-live"></span>
+                        <span>অফিসিয়াল Android APK • <strong id="heroSizeBadge">36.54 MB</strong></span>
+                    </div>
+
+                    <h1>
+                        খেলুন <span class="highlight">FF WinArena</span><br>
+                        প্রতিদিন জিতুন আসল পুরস্কার
+                    </h1>
+
+                    <p class="subtitle">
+                        বাংলাদেশের গেমারদের জন্য তৈরি নিরাপদ ও দ্রুতগতির Free Fire টুর্নামেন্ট প্ল্যাটফর্ম।
+                        Solo, Duo, Squad, Clash Squad এবং Lone Wolf ম্যাচে অংশ নিয়ে জিতুন 1st, 2nd ও 3rd প্রাইজ পুল,
+                        রেফার বোনাস এবং ফ্রি গিফটস।
+                    </p>
+
+                    <div class="hero-actions">
+                        <button class="btn-download-main btn-anim btn-shine" onclick="startApkDownload()">
+                            <i class="fa-brands fa-android" style="font-size: 1.6rem;"></i>
+                            <div>
+                                <span class="btn-label">APK ডাউনলোড করুন</span>
+                                <span class="btn-sub" id="heroBtnMeta">FF WinArena tournament.apk • 36.54 MB</span>
+                            </div>
+                        </button>
+
+                        <a href="#install" class="btn-secondary btn-anim">
+                            <i class="fa-solid fa-circle-info"></i> কীভাবে ইনস্টল করবেন?
+                        </a>
+                    </div>
+
+                    <div class="trust-row">
+                        <span><i class="fa-solid fa-shield-halved"></i> SHA-256 ভেরিফাইড ফাইল</span>
+                        <span><i class="fa-solid fa-bolt"></i> দ্রুত উইথড্র সাপোর্ট</span>
+                        <span><i class="fa-solid fa-headset"></i> হোয়াটসঅ্যাপ সাপোর্ট</span>
+                    </div>
+                </div>
+
+                <!-- Phone UI Preview Mockup + Floating Animated Chips -->
+                <div class="hero-visual">
+                    <div class="float-chip chip-top-left">
+                        <div class="chip-icon" style="background: var(--emerald-grad);"><i class="fa-solid fa-check"></i></div>
+                        <div>লাইভ টুর্নামেন্ট</div>
+                    </div>
+
+                    <div class="float-chip chip-mid-right">
+                        <div class="chip-icon" style="background: var(--amber-grad);"><i class="fa-solid fa-gift"></i></div>
+                        <div>৳১০ রেফার বোনাস</div>
+                    </div>
+
+                    <div class="float-chip chip-bottom-right">
+                        <div class="chip-icon" style="background: var(--cyan-grad);"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div>36.54 MB APK</div>
+                    </div>
+
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <div class="phone-notch"></div>
+                            <div class="mock-header">
+                                <span class="mock-title"><i class="fa-solid fa-trophy"></i> FF WinArena</span>
+                                <span class="mock-wallet">৳250</span>
+                            </div>
+                            <div class="mock-banner">
+                                <h4>ডেইলি লাইভ টুর্নামেন্ট</h4>
+                                <p>ফ্রি ও পেইড ম্যাচ • ইনস্ট্যান্ট রুম আইডি</p>
+                            </div>
+                            <div class="mock-match">
+                                <div class="mock-match-top">
+                                    <span class="mock-badge">BR • SQUAD</span>
+                                    <span style="font-size:0.72rem; font-weight:700; color:#64748b;">Bermuda</span>
+                                </div>
+                                <h5>Night Special Classic Match</h5>
+                                <div class="mock-prizes">
+                                    <div class="mock-prize-box">1st<strong>৳300</strong></div>
+                                    <div class="mock-prize-box">2nd<strong>৳150</strong></div>
+                                    <div class="mock-prize-box">3rd<strong>৳50</strong></div>
+                                </div>
+                                <div class="mock-join-btn">জয়েন করুন • এন্ট্রি ৳20</div>
+                            </div>
+                            <div class="mock-match">
+                                <div class="mock-match-top">
+                                    <span class="mock-badge free">LONE WOLF</span>
+                                    <span style="font-size:0.72rem; font-weight:700; color:#059669;">FREE</span>
+                                </div>
+                                <h5>1v1 Free Gift Challenge</h5>
+                                <div class="mock-prizes" style="grid-template-columns: 1fr;">
+                                    <div class="mock-prize-box">Winner Prize<strong>৳50</strong></div>
+                                </div>
+                                <div class="mock-join-btn" style="background: var(--emerald-grad);">ফ্রি জয়েন করুন</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-hint">
+                <span>নিচে আরও বিস্তারিত দেখুন</span>
+                <i class="fa-solid fa-angles-down"></i>
+            </div>
+        </section>
+
+        <!-- ========================================
+             QUICK STATS
+             ======================================== -->
+        <div class="stats-bar">
+            <div class="container stats-grid">
+                <div class="stat-card reveal">
+                    <div class="stat-icon" style="background: var(--primary-grad);"><i class="fa-solid fa-gamepad"></i></div>
+                    <h3>ডেইলি ম্যাচ</h3>
+                    <p>প্রতিদিন নতুন টুর্নামেন্ট</p>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-icon" style="background: var(--emerald-grad);"><i class="fa-solid fa-wallet"></i></div>
+                    <h3>ইনস্ট্যান্ট</h3>
+                    <p>ওয়ালেট ও পেমেন্ট সাপোর্ট</p>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-icon" style="background: var(--amber-grad);"><i class="fa-solid fa-gift"></i></div>
+                    <h3>৳১০ বোনাস</h3>
+                    <p>প্রতি সফল রেফারে</p>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-icon" style="background: var(--cyan-grad);"><i class="fa-solid fa-user-shield"></i></div>
+                    <h3>১০০% নিরাপদ</h3>
+                    <p>প্লেয়ার প্রাইভেসি ও ফেয়ার প্লে</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================
+             APP INFORMATION SECTION
+             ======================================== -->
+        <section id="info">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-tag">অ্যাপ বিস্তারিত</span>
+                    <h2>FF WinArena APK তথ্য</h2>
+                    <p>তোমার আপলোড করা আসল APK ফাইল থেকে নেওয়া সাইজ ও ফাইল তথ্য।</p>
+                </div>
+
+                <div class="info-card reveal">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span><i class="fa-solid fa-mobile-screen"></i> অ্যাপের নাম</span>
+                            <strong id="infoName">FF WinArena tournament</strong>
+                        </div>
+                        <div class="info-item">
+                            <span><i class="fa-solid fa-file-zipper"></i> ফাইল নাম</span>
+                            <strong id="infoFile">FF WinArena tournament.apk</strong>
+                        </div>
+                        <div class="info-item">
+                            <span><i class="fa-solid fa-hard-drive"></i> ফাইল সাইজ</span>
+                            <strong id="infoSize">36.54 MB</strong>
+                        </div>
+                        <div class="info-item">
+                            <span><i class="fa-brands fa-android"></i> প্ল্যাটফর্ম</span>
+                            <strong>Android APK</strong>
+                        </div>
+                        <div class="info-item">
+                            <span><i class="fa-solid fa-layer-group"></i> ক্যাটাগরি</span>
+                            <strong>Esports / Tournament</strong>
+                        </div>
+                        <div class="info-item">
+                            <span><i class="fa-solid fa-tag"></i> দাম</span>
+                            <strong>সম্পূর্ণ ফ্রি</strong>
+                        </div>
+                        <div class="info-item">
+                            <span><i class="fa-solid fa-user-gear"></i> ডেভেলপার</span>
+                            <strong>Siyam</strong>
+                        </div>
+                        <div class="info-item">
+                            <span><i class="fa-solid fa-calendar-check"></i> সর্বশেষ আপডেট</span>
+                            <strong id="infoUpdated">ডিসেম্বর ২০২৬</strong>
+                        </div>
+                    </div>
+
+                    <div class="sha-box">
+                        <div>
+                            <strong><i class="fa-solid fa-fingerprint" style="color:var(--primary);"></i> SHA-256:</strong>
+                            <code id="shaValue">f3285ea08cb4d100ab77aa67181240abf05642d639bd46d05930c934a222ce52</code>
+                        </div>
+                        <button class="btn-copy-sha btn-anim" onclick="copySha()">
+                            <i class="fa-regular fa-copy"></i> কপি করুন
+                        </button>
+                    </div>
+
+                    <div class="info-cta-strip">
+                        <p><i class="fa-solid fa-circle-check"></i> অফিসিয়াল APK ফাইলের চেকসাম ভেরিফাই করা আছে — নিরাপদে ডাউনলোড করুন।</p>
+                        <button class="nav-cta btn-anim btn-shine" onclick="startApkDownload()">
+                            <i class="fa-solid fa-download"></i> এখনই ডাউনলোড করুন
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             FEATURES SECTION
+             ======================================== -->
+        <section id="features">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-tag">কেন আমাদের অ্যাপ</span>
+                    <h2>FF WinArena-এর প্রধান বৈশিষ্ট্যসমূহ</h2>
+                    <p>প্লেয়ারদের সহজ অভিজ্ঞতা, স্বচ্ছ পুরস্কার হিসাব এবং দ্রুত সাপোর্টের জন্য প্রতিটি ফিচার তৈরি করা হয়েছে।</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card reveal">
+                        <div class="feature-icon" style="background: var(--primary-grad);"><i class="fa-solid fa-trophy"></i></div>
+                        <h3>স্বচ্ছ প্রাইজ পুল ব্রেকডাউন</h3>
+                        <p>ম্যাচে জয়েন করার আগেই 1st, 2nd ও 3rd পজিশনের পুরস্কার এবং Per Kill বোনাস স্পষ্টভাবে দেখতে পারবেন। Lone Wolf ম্যাচে শুধু Winner প্রাইজ দেখানো হয়।</p>
+                    </div>
+                    <div class="feature-card reveal">
+                        <div class="feature-icon" style="background: var(--emerald-grad);"><i class="fa-solid fa-gift"></i></div>
+                        <h3>অ্যাডমিন গিফটস ও ফ্রি ম্যাচ</h3>
+                        <p>সময়-সময় অ্যাপের ভেতরেই বিশেষ গিফট ক্লেইম করতে পারবেন। পাশাপাশি নতুন প্লেয়ারদের জন্য থাকছে একদম ফ্রি এন্ট্রি টুর্নামেন্ট।</p>
+                    </div>
+                    <div class="feature-card reveal">
+                        <div class="feature-icon" style="background: var(--amber-grad);"><i class="fa-solid fa-users"></i></div>
+                        <h3>রেফার অ্যান্ড আর্ন সিস্টেম</h3>
+                        <p>আপনার ইউনিক রেফার কোড বন্ধুদের সাথে শেয়ার করুন। বন্ধু সাইনআপ করে প্রথম ৳১০০ বা তার বেশি ডিপোজিট করলেই আপনার ওয়ালেটে ৳১০ বোনাস যোগ হবে।</p>
+                    </div>
+                    <div class="feature-card reveal">
+                        <div class="feature-icon" style="background: var(--cyan-grad);"><i class="fa-solid fa-bell"></i></div>
+                        <h3>লাইভ নোটিশ ও রুম আপডেট</h3>
+                        <p>ম্যাচ শুরুর আগে রুম আইডি, পাসওয়ার্ড এবং অ্যাডমিনের যেকোনো জরুরি ঘোষণা সরাসরি নোটিফিকেশন সেকশনে পেয়ে যাবেন।</p>
+                    </div>
+                    <div class="feature-card reveal">
+                        <div class="feature-icon" style="background: var(--purple-grad);"><i class="fa-solid fa-lock"></i></div>
+                        <h3>প্লেয়ার প্রাইভেসি সুরক্ষা</h3>
+                        <p>জয়েন করা প্লেয়ারদের তালিকায় শুধুমাত্র ইন-গেম নাম দেখানো হয়—আপনার UID ও ব্যক্তিগত তথ্য সম্পূর্ণ গোপন রাখা হয়।</p>
+                    </div>
+                    <div class="feature-card reveal">
+                        <div class="feature-icon" style="background: linear-gradient(135deg, #0ea5e9, #10b981);"><i class="fa-solid fa-bolt"></i></div>
+                        <h3>সুপার ফাস্ট ও স্মুথ UI</h3>
+                        <p>হালকা ডিজাইন, সহজ নেভিগেশন ও স্মুথ অ্যানিমেশনের কারণে যেকোনো Android ফোনেই দারুণ অভিজ্ঞতা পাবেন।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             TOURNAMENT MODES
+             ======================================== -->
+        <section id="modes">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-tag">টুর্নামেন্ট ক্যাটাগরি</span>
+                    <h2>যেসব মোডে খেলতে পারবেন</h2>
+                    <p>আপনার পছন্দের মোড ও স্কিল অনুযায়ী প্রতিদিন অংশ নিন বিভিন্ন ম্যাচে।</p>
+                </div>
+
+                <div class="modes-grid">
+                    <div class="mode-card reveal">
+                        <span class="mode-badge" style="background:#ccfbf1; color:#0f766e;">BR CLASSIC</span>
+                        <h4>Solo / Duo / Squad</h4>
+                        <p>Bermuda, Purgatory, Kalahari ও Alpine ম্যাপে Per Kill ও পজিশন প্রাইজ ম্যাচ।</p>
+                    </div>
+                    <div class="mode-card reveal">
+                        <span class="mode-badge" style="background:#e0f2fe; color:#0369a1;">CLASH SQUAD</span>
+                        <h4>CS 4v4 / 2v2</h4>
+                        <p>দ্রুত গতির রাউন্ড-ভিত্তিক টিম লড়াই ও কাস্টম রুম টুর্নামেন্ট।</p>
+                    </div>
+                    <div class="mode-card reveal">
+                        <span class="mode-badge" style="background:#dcfce7; color:#15803d;">LONE WOLF</span>
+                        <h4>1v1 / 2v2 Duel</h4>
+                        <p>নিজের স্কিল দেখানোর সেরা জায়গা—সরাসরি Winner প্রাইজ জিতুন।</p>
+                    </div>
+                    <div class="mode-card reveal">
+                        <span class="mode-badge" style="background:#fef3c7; color:#b45309;">SPECIAL</span>
+                        <h4>Free &amp; Gift Match</h4>
+                        <p>কোনো এন্ট্রি ফি ছাড়াই স্পেশাল ইভেন্টে অংশ নিয়ে পুরস্কার জেতার সুযোগ।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             HOW TO DOWNLOAD & INSTALL
+             ======================================== -->
+        <section id="install">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-tag">সহজ নির্দেশিকা</span>
+                    <h2>কীভাবে APK ডাউনলোড ও ইনস্টল করবেন?</h2>
+                    <p>মাত্র ৪টি সহজ ধাপে FF WinArena অ্যাপ আপনার ফোনে চালু করুন।</p>
+                </div>
+
+                <div class="steps-grid">
+                    <div class="step-card reveal">
+                        <div class="step-num">1</div>
+                        <h3>APK ডাউনলোড করুন</h3>
+                        <p>উপরের “APK ডাউনলোড করুন” বাটনে ক্লিক করে 36.54 MB ফাইলটি আপনার ফোনে সেভ করুন।</p>
+                    </div>
+                    <div class="step-card reveal">
+                        <div class="step-num">2</div>
+                        <h3>Unknown Sources অনুমতি দিন</h3>
+                        <p>ফোনের Settings → Security থেকে ব্রাউজারের জন্য “Install Unknown Apps” চালু করুন।</p>
+                    </div>
+                    <div class="step-card reveal">
+                        <div class="step-num">3</div>
+                        <h3>অ্যাপ ইনস্টল করুন</h3>
+                        <p>ডাউনলোড করা APK ফাইলে ট্যাপ করে “Install” বাটনে ক্লিক করুন এবং কয়েক সেকেন্ড অপেক্ষা করুন।</p>
+                    </div>
+                    <div class="step-card reveal">
+                        <div class="step-num">4</div>
+                        <h3>অ্যাকাউন্ট খুলে খেলুন</h3>
+                        <p>অ্যাপ ওপেন করে সাইনআপ করুন (রেফার কোড থাকলে দিন) এবং পছন্দের ম্যাচে জয়েন করুন।</p>
+                    </div>
+                </div>
+
+                <div class="install-tip reveal">
+                    <i class="fa-solid fa-lightbulb" style="font-size: 1.2rem; margin-top: 2px;"></i>
+                    <div>টিপস: Google Play Store-এর বাইরের যেকোনো APK ডাউনলোড করলে Chrome ব্রাউজার “File might be harmful” সতর্কবার্তা দেখাতে পারে। এটি Android-এর সাধারণ নিয়ম—অফিসিয়াল ফাইল হলে “Download anyway” চাপুন।</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             REFERRAL & PAYMENT PROMO
+             ======================================== -->
+        <section>
+            <div class="container">
+                <div class="promo-banner reveal">
+                    <div>
+                        <h2>সহজ ওয়ালেট লেনদেন ও রেফার বোনাস</h2>
+                        <p>
+                            আপনার জেতা পুরস্কার সরাসরি অ্যাপের Winning Wallet-এ জমা হয় এবং খুব সহজেই Withdraw রিকোয়েস্ট করতে পারেন।
+                            এছাড়া প্রতিটি নতুন বন্ধুকে রেফার করে বাড়তি আয় করার সুযোগ তো থাকছেই!
+                        </p>
+                        <div class="pay-pills">
+                            <span class="pay-pill"><i class="fa-solid fa-wallet"></i> bKash সাপোর্ট</span>
+                            <span class="pay-pill"><i class="fa-solid fa-wallet"></i> Nagad সাপোর্ট</span>
+                            <span class="pay-pill"><i class="fa-solid fa-wallet"></i> Rocket সাপোর্ট</span>
+                        </div>
+                    </div>
+                    <div class="promo-cta-box">
+                        <div class="big-bonus">৳১০ বোনাস</div>
+                        <small>বন্ধুর প্রথম ৳১০০+ ডিপোজিটে</small>
+                        <button class="btn-white btn-anim btn-shine" onclick="startApkDownload()">
+                            <i class="fa-solid fa-download"></i> অ্যাপ ডাউনলোড করুন
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             RULES & FAIR PLAY
+             ======================================== -->
+        <section id="rules">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-tag">টুর্নামেন্ট পলিসি</span>
+                    <h2>নিয়মাবলী ও ফেয়ার প্লে নীতিমালা</h2>
+                    <p>সবাই যেন ন্যায্যভাবে খেলতে পারেন, তাই নিচের নিয়মগুলো মেনে চলা বাধ্যতামূলক।</p>
+                </div>
+
+                <div class="rules-grid">
+                    <div class="rule-box reveal">
+                        <h3><i class="fa-solid fa-circle-check" style="color:#059669;"></i> যা অবশ্যই মেনে চলবেন</h3>
+                        <ul class="rule-list rule-ok">
+                            <li><i class="fa-solid fa-check"></i> ম্যাচ শুরুর কমপক্ষে ১০ মিনিট আগে রুম আইডি ও পাসওয়ার্ড চেক করে রুমে ঢুকুন।</li>
+                            <li><i class="fa-solid fa-check"></i> রেজিস্ট্রেশনের সময় সঠিক Free Fire নাম (IGN) এবং UID দিন।</li>
+                            <li><i class="fa-solid fa-check"></i> প্রতিটি ম্যাচের ভেতরে থাকা Policy/Rules অংশটি ভালোভাবে পড়ে জয়েন করুন।</li>
+                            <li><i class="fa-solid fa-check"></i> কোনো সমস্যা হলে ম্যাচ শেষে স্ক্রিনশটসহ সরাসরি WhatsApp সাপোর্টে যোগাযোগ করুন।</li>
+                        </ul>
+                    </div>
+
+                    <div class="rule-box reveal">
+                        <h3><i class="fa-solid fa-ban" style="color:#dc2626;"></i> যা সম্পূর্ণ নিষিদ্ধ</h3>
+                        <ul class="rule-list rule-warn">
+                            <li><i class="fa-solid fa-xmark"></i> হ্যাক, প্যানেল, কনফিগ বা যেকোনো থার্ড-পার্টি চিট অ্যাপ ব্যবহার করা।</li>
+                            <li><i class="fa-solid fa-xmark"></i> বাইরের প্লেয়ারের সাথে রুম আইডি ও পাসওয়ার্ড শেয়ার করা।</li>
+                            <li><i class="fa-solid fa-xmark"></i> Solo ম্যাচে টিমিং করা বা ভুল স্লটে বসে থাকা।</li>
+                            <li><i class="fa-solid fa-xmark"></i> নিয়ম ভঙ্গ করলে পুরস্কার বাতিলসহ অ্যাকাউন্ট স্থায়ীভাবে ব্যান হতে পারে।</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             FAQ SECTION
+             ======================================== -->
+        <section id="faq">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-tag">প্রশ্ন ও উত্তর</span>
+                    <h2>সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ)</h2>
+                    <p>অ্যাপ ডাউনলোড বা ব্যবহার সম্পর্কে সাধারণ কিছু প্রশ্নের উত্তর।</p>
+                </div>
+
+                <div class="faq-list">
+                    <div class="faq-item active reveal">
+                        <button class="faq-question">
+                            <span>১. FF WinArena APK কি নিরাপদ?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer" style="max-height: 200px;">
+                            <p>হ্যাঁ, এটি আমাদের অফিসিয়াল অ্যাপ। উপরে দেওয়া SHA-256 চেকসাম মিলিয়ে আপনি নিজেই ফাইলের আসল হওয়া যাচাই করতে পারেন।</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-question">
+                            <span>২. ম্যাচের রুম আইডি ও পাসওয়ার্ড কোথায় পাবো?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>ম্যাচে জয়েন করার পর ম্যাচ শুরুর আগে অ্যাপের ভেতর ওই ম্যাচের কার্ডে এবং নোটিফিকেশন সেকশনে রুম আইডি ও পাসওয়ার্ড আপডেট করা হবে।</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-question">
+                            <span>৩. রেফার বোনাস কখন অ্যাকাউন্টে যোগ হয়?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>আপনার রেফার কোড ব্যবহার করে নতুন কোনো বন্ধু রেজিস্ট্রেশন করার পর যখন প্রথমবার ৳১০০ বা তার বেশি ডিপোজিট করবেন, তখন স্বয়ংক্রিয়ভাবে আপনার Winning Wallet-এ ৳১০ বোনাস যোগ হবে।</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-question">
+                            <span>৪. অ্যাপ আপডেট এলে কীভাবে নতুন ভার্সন নেবো?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>নতুন আপডেট এলে এই ওয়েবসাইটে এসে সর্বশেষ APK ফাইলটি ডাউনলোড করে ইনস্টল করলেই আপডেট হয়ে যাবে। আপনার অ্যাকাউন্ট ও ব্যালেন্স সম্পূর্ণ সুরক্ষিত থাকবে।</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-question">
+                            <span>৫. কোনো সমস্যায় পড়লে কোথায় যোগাযোগ করবো?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>যেকোনো সমস্যা, পেমেন্ট সংক্রান্ত জিজ্ঞাসা বা ম্যাচ রিপোর্টের জন্য নিচের WhatsApp সাপোর্ট বাটনে ক্লিক করে সরাসরি আমাদের সাথে যোগাযোগ করুন।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             FINAL CTA
+             ======================================== -->
+        <section>
+            <div class="container">
+                <div class="final-cta reveal">
+                    <h2>তাহলে আর দেরি কেন?</h2>
+                    <p>এখনই FF WinArena tournament অ্যাপটি ডাউনলোড করুন, আপনার স্কোয়াড নিয়ে মাঠে নামুন এবং প্রতিদিন জিতে নিন দারুণ সব পুরস্কার!</p>
+                    <div class="hero-actions" style="justify-content:center; margin-bottom:0;">
+                        <button class="btn-download-main btn-anim btn-shine" onclick="startApkDownload()">
+                            <i class="fa-brands fa-android" style="font-size: 1.55rem;"></i>
+                            <div>
+                                <span class="btn-label">APK ডাউনলোড করুন</span>
+                                <span class="btn-sub" id="footerBtnMeta">Free • 36.54 MB • Android APK</span>
+                            </div>
+                        </button>
+                        <a href="https://wa.me/8801895221264" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-anim" style="color:#059669; border-color:#a7f3d0;">
+                            <i class="fa-brands fa-whatsapp" style="font-size: 1.25rem;"></i> WhatsApp সাপোর্ট
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================
+         FOOTER
+         ======================================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="brand" style="margin-bottom: 10px;">
+                        <div class="brand-logo" style="width:36px; height:36px; font-size:1rem;"><i class="fa-solid fa-trophy"></i></div>
+                        <span>FF WinArena <small>Esports Tournament</small></span>
+                    </div>
+                    <p>বাংলাদেশের Free Fire প্লেয়ারদের জন্য একটি স্বচ্ছ, নিরাপদ ও কমিউনিটি-ভিত্তিক টুর্নামেন্ট প্ল্যাটফর্ম।</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>গুরুত্বপূর্ণ লিংক</h4>
+                    <ul class="footer-links">
+                        <li><a href="#info">অ্যাপ তথ্য</a></li>
+                        <li><a href="#features">বৈশিষ্ট্যসমূহ</a></li>
+                        <li><a href="#install">ইনস্টল গাইড</a></li>
+                        <li><a href="#rules">নিয়মাবলী</a></li>
+                        <li><a href="#faq">সচরাচর প্রশ্ন</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>যোগাযোগ ও সাপোর্ট</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://wa.me/8801895221264" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" style="color:#10b981;"></i> WhatsApp: +880 1895-221264</a></li>
+                        <li><i class="fa-solid fa-code" style="color:var(--primary);"></i> ডেভেলপার: Siyam</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 FF WinArena tournament. সর্বস্বত্ব সংরক্ষিত।</p>
+                <p style="margin-top:4px;">ডিসক্লেইমার: Free Fire হলো Garena-এর ট্রেডমার্ক। এই প্ল্যাটফর্মটি একটি স্বাধীন কমিউনিটি টুর্নামেন্ট অ্যাপ এবং Garena-এর সাথে সরাসরি যুক্ত নয়।</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================
+         STICKY MOBILE DOWNLOAD BAR
+         ======================================== -->
+    <div class="mobile-sticky-bar">
+        <div class="sticky-app-meta">
+            <div class="mini-logo"><i class="fa-solid fa-trophy"></i></div>
+            <div>
+                <strong>FF WinArena</strong>
+                <span id="stickyMeta">36.54 MB • Android APK</span>
+            </div>
+        </div>
+        <button class="nav-cta btn-anim btn-shine" style="display:inline-flex;" onclick="startApkDownload()">
+            <i class="fa-solid fa-download"></i> ডাউনলোড
+        </button>
+    </div>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        /* ==============================================================
+           কনফিগারেশন — তোমার আপলোড করা আসল APK তথ্য আগে থেকেই বসানো আছে!
+           ওয়েব হোস্টিংয়ে (cPanel / GitHub Pages / Netlify) এই HTML এবং
+           "FF WinArena tournament.apk" একই ফোল্ডারে রাখলেই ডাউনলোড কাজ করবে।
+           অথবা Google Drive / MediaFire লিংক দিলে নিচের apkUrl বদলে দাও।
+           ============================================================== */
+        const APP_CONFIG = {
+            name: "FF WinArena tournament",
+            fileName: "FF WinArena tournament.apk",
+            size: "36.54 MB",
+            updated: "ডিসেম্বর ২০২৬",
+            sha256: "f3285ea08cb4d100ab77aa67181240abf05642d639bd46d05930c934a222ce52",
+            apkUrl: "./FF WinArena tournament.apk"
+        };
+
+        // Sync config values to UI
+        document.getElementById("heroSizeBadge").textContent = APP_CONFIG.size;
+        document.getElementById("infoName").textContent = APP_CONFIG.name;
+        document.getElementById("infoFile").textContent = APP_CONFIG.fileName;
+        document.getElementById("infoSize").textContent = APP_CONFIG.size;
+        document.getElementById("infoUpdated").textContent = APP_CONFIG.updated;
+        document.getElementById("shaValue").textContent = APP_CONFIG.sha256;
+        document.getElementById("heroBtnMeta").textContent = `${APP_CONFIG.fileName} • ${APP_CONFIG.size}`;
+        document.getElementById("footerBtnMeta").textContent = `Free • ${APP_CONFIG.size} • Android APK`;
+        document.getElementById("stickyMeta").textContent = `${APP_CONFIG.size} • Android APK`;
+
+        // Scroll Progress Bar
+        window.addEventListener("scroll", () => {
+            const doc = document.documentElement;
+            const scrolled = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+            document.getElementById("scrollProgress").style.width = `${Math.min(100, Math.max(0, scrolled))}%`;
+        });
+
+        // Scroll Reveal Animation with Stagger
+        const revealEls = document.querySelectorAll(".reveal");
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, idx) => {
+                if (entry.isIntersecting) {
+                    const delay = (Array.from(entry.target.parentElement.children).indexOf(entry.target) % 4) * 75;
+                    setTimeout(() => {
+                        entry.target.classList.add("visible");
+                    }, delay);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => observer.observe(el));
+
+        // Ripple Click Animation
+        document.addEventListener("click", function (e) {
+            const btn = e.target.closest(".btn-anim");
+            if (!btn) return;
+            const rect = btn.getBoundingClientRect();
+            const ripple = document.createElement("span");
+            const size = Math.max(rect.width, rect.height);
+            ripple.style.width = ripple.style.height = `${size}px`;
+            ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+            ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+            ripple.classList.add("ripple-wave");
+            btn.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const navLinks = document.getElementById("navLinks");
+        mobileMenuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => navLinks.classList.remove("open"));
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll(".faq-question").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const item = btn.parentElement;
+                const answer = item.querySelector(".faq-answer");
+                const isOpen = item.classList.contains("active");
+
+                document.querySelectorAll(".faq-item").forEach(el => {
+                    el.classList.remove("active");
+                    el.querySelector(".faq-answer").style.maxHeight = null;
+                });
+
+                if (!isOpen) {
+                    item.classList.add("active");
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                }
+            });
+        });
+
+        // Copy SHA-256
+        function copySha() {
+            navigator.clipboard.writeText(APP_CONFIG.sha256).then(() => {
+                Swal.fire({
+                    toast: true,
+                    position: "top-end",
+                    icon: "success",
+                    title: "SHA-256 কপি হয়েছে!",
+                    showConfirmButton: false,
+                    timer: 1800
+                });
+            });
+        }
+
+        // APK Download Handler
+        function startApkDownload() {
+            const url = (APP_CONFIG.apkUrl || "").trim();
+            const safeUrl = encodeURI(url);
+
+            Swal.fire({
+                icon: "success",
+                title: "ডাউনলোড শুরু হচ্ছে...",
+                html: `<b>${APP_CONFIG.fileName}</b> (${APP_CONFIG.size}) ডাউনলোড হচ্ছে।<br><br>যদি স্বয়ংক্রিয়ভাবে শুরু না হয়, নিচের লিংকে ক্লিক করুন:<br><a href="${safeUrl}" download="${APP_CONFIG.fileName}" style="color:#0f766e;font-weight:700;text-decoration:underline;">সরাসরি ডাউনলোড করুন</a>`,
+                confirmButtonText: "ঠিক আছে",
+                confirmButtonColor: "#0f766e"
+            });
+
+            const a = document.createElement("a");
+            a.href = safeUrl;
+            a.setAttribute("download", APP_CONFIG.fileName);
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+    </script>
+</body>
+</html>
