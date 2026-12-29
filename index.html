@@ -1,309 +1,207 @@
+
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>APK Direct Download Link Generator</title>
-  <style>
-    :root {
-      --bg: #0b0e14;
-      --card: #131823;
-      --input: #1b2232;
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #f3f6fc;
-      --muted: #98a2b3;
-      --accent: #ff6b2b;
-      --green: #22c55e;
-      --red: #ef4444;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Noto Sans Bengali", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 24px 14px;
-      line-height: 1.5;
-    }
-    .wrap { max-width: 600px; margin: 0 auto; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      margin-bottom: 16px;
-    }
-    h1 { font-size: 22px; margin-bottom: 6px; }
-    .sub { color: var(--muted); font-size: 13.5px; margin-bottom: 18px; }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
-    .tab {
-      background: var(--input);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .tab.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; }
-    input[type="text"], input[type="password"], input[type="file"] {
-      width: 100%;
-      background: var(--input);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 11px 12px;
-      border-radius: 10px;
-      font-size: 14px;
-    }
-    button.primary {
-      width: 100%;
-      margin-top: 16px;
-      padding: 12px;
-      border: none;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button.primary:disabled { opacity: 0.6; cursor: not-allowed; }
-    .result {
-      margin-top: 16px;
-      background: var(--input);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: none;
-    }
-    .result.show { display: block; }
-    .result input { margin: 8px 0; font-size: 13px; }
-    .btn-row { display: flex; gap: 8px; }
-    .btn-sec {
-      flex: 1;
-      padding: 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #242d40;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-    }
-    .status { margin-top: 10px; font-size: 13px; }
-    .ok { color: var(--green); }
-    .err { color: var(--red); }
-    .hide { display: none; }
-    .note {
-      font-size: 12.5px;
-      color: var(--muted);
-      background: rgba(255, 107, 43, 0.08);
-      border: 1px solid rgba(255, 107, 43, 0.25);
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-top: 12px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APK Upload</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#080d18;color:white;
+  font-family:Arial,sans-serif;
+  min-height:100vh;display:flex;
+  justify-content:center;align-items:center;
+  padding:20px
+}
+.app{
+  width:100%;max-width:420px;
+  background:#111a2b;padding:28px;
+  border-radius:18px;border:1px solid #293951;
+  text-align:center
+}
+h2{color:#62a5ff;margin-bottom:10px}
+p{color:#9aaac1;font-size:13px;margin-bottom:25px}
+.upload{
+  border:2px dashed #42618c;
+  padding:35px 15px;border-radius:13px;
+  cursor:pointer;margin-bottom:18px
+}
+.upload span{font-size:40px}
+.upload h3{margin:12px 0}
+input[type=file]{display:none}
+.file{
+  font-size:13px;color:#a9caff;
+  margin:15px 0;word-break:break-all
+}
+button{
+  width:100%;padding:14px;border:0;
+  border-radius:9px;font-weight:bold;
+  cursor:pointer;margin-top:10px;font-size:14px
+}
+.primary{background:#3688ff;color:white}
+.secondary{background:#1b2940;color:white}
+#progress{
+  height:8px;background:#293951;
+  border-radius:20px;margin-top:20px;
+  overflow:hidden;display:none
+}
+#bar{height:100%;width:0;background:#35a0ff}
+#status{margin-top:12px;font-size:13px}
+#result{display:none;margin-top:20px}
+#link{
+  width:100%;padding:12px;
+  background:#080d18;color:#65a8ff;
+  border:1px solid #344761;
+  border-radius:8px;margin-top:12px;
+  font-size:11px
+}
+#error{color:#ff7777;font-size:13px;margin-top:15px}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <h1>APK ডাউনলোড লিংক জেনারেটর</h1>
-      <p class="sub">স্থায়ী (permanent) ডাইরেক্ট APK ডাউনলোড লিংক তৈরি করুন।</p>
 
-      <div class="tabs">
-        <button class="tab active" onclick="switchTab('gh')">GitHub-এ APK আপলোড</button>
-        <button class="tab" onclick="switchTab('drive')">Google Drive লিংক</button>
-      </div>
+<div class="app">
+  <h2>📦 APK Upload</h2>
+  <p>Upload your APK and generate a direct download link.</p>
 
-      <!-- ট্যাব ১: GitHub Releases আপলোডার -->
-      <div id="tab-gh">
-        <label>GitHub Repository (ফরম্যাট: username/repo-name)</label>
-        <input type="text" id="gh-repo" placeholder="যেমন: rahim123/ff-winarena" />
+  <label class="upload" for="apk">
+    <span>📁</span>
+    <h3>Select APK File</h3>
+    <small style="color:#9aaac1">Choose your .apk file</small>
+  </label>
 
-        <label>Release Tag (ভার্সন নাম)</label>
-        <input type="text" id="gh-tag" value="v9.8" placeholder="যেমন: v9.8" />
+  <input type="file" id="apk" accept=".apk,application/vnd.android.package-archive">
 
-        <label>GitHub Personal Access Token (শুধু ব্রাউজারে ব্যবহার হবে)</label>
-        <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxx" />
+  <div class="file" id="filename"></div>
 
-        <label>APK ফাইল সিলেক্ট করুন</label>
-        <input type="file" id="apk-file" accept=".apk,application/vnd.android.package-archive" />
+  <button class="primary" id="upload">⬆ Upload APK</button>
 
-        <button class="primary" id="gh-btn" onclick="uploadToGitHub()">
-          আপলোড করে ডাউনলোড লিংক তৈরি করুন
-        </button>
+  <div id="progress"><div id="bar"></div></div>
+  <div id="status"></div>
+  <div id="error"></div>
 
-        <div class="status" id="gh-status"></div>
-
-        <div class="result" id="gh-result">
-          <strong class="ok">পার্মানেন্ট ডাউনলোড লিংক তৈরি হয়েছে!</strong>
-          <input type="text" id="gh-url" readonly />
-          <div class="btn-row">
-            <button class="btn-sec" onclick="copyText('gh-url')">লিংক কপি করুন</button>
-            <a class="btn-sec" id="gh-test" href="#" target="_blank" rel="noopener">টেস্ট করুন</a>
-          </div>
-        </div>
-
-        <div class="note">
-          নিরাপত্তা নোট: এই কোডের ভেতর কখনো আপনার GitHub Token সেভ করবেন না। শুধু আপলোডের সময় উপরের বক্সে পেস্ট করুন। টোকেন বানাতে GitHub → Settings → Developer settings → Personal access tokens (Classic)-এ গিয়ে <strong>repo</strong> পারমিশন দিন।
-        </div>
-      </div>
-
-      <!-- ট্যাব ২: Google Drive কনভার্টার -->
-      <div id="tab-drive" class="hide">
-        <label>Google Drive শেয়ার লিংক পেস্ট করুন</label>
-        <input type="text" id="drive-input" placeholder="https://drive.google.com/file/d/FILE_ID/view?usp=sharing" />
-
-        <button class="primary" onclick="convertDrive()">
-          অটো ডাউনলোড লিংক তৈরি করুন
-        </button>
-
-        <div class="status" id="drive-status"></div>
-
-        <div class="result" id="drive-result">
-          <strong class="ok">ডাইরেক্ট ডাউনলোড লিংক তৈরি হয়েছে!</strong>
-          <input type="text" id="drive-url" readonly />
-          <div class="btn-row">
-            <button class="btn-sec" onclick="copyText('drive-url')">লিংক কপি করুন</button>
-            <a class="btn-sec" id="drive-test" href="#" target="_blank" rel="noopener">টেস্ট করুন</a>
-          </div>
-        </div>
-
-        <div class="note">
-          টিপস: Google Drive-এ ফাইল আপলোড করে শেয়ারিং সেটিংস অবশ্যই <strong>Anyone with the link</strong> করে নেবেন।
-        </div>
-      </div>
-    </div>
+  <div id="result">
+    <h3 style="color:#35d99a">✓ Upload Successful</h3>
+    <input id="link" readonly>
+    <button class="secondary" id="copy">📋 Copy Direct Link</button>
+    <button class="primary" id="download">⬇ Download APK</button>
   </div>
+</div>
 
-  <script>
-    function switchTab(name) {
-      document.querySelectorAll('.tab').forEach((t, i) => {
-        t.classList.toggle('active', (i === 0 && name === 'gh') || (i === 1 && name === 'drive'));
+<script>
+// SUPABASE SETTINGS
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+const BUCKET = "uploads";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const apk = document.getElementById("apk");
+const upload = document.getElementById("upload");
+let selectedFile = null;
+let directLink = "";
+
+apk.onchange = () => {
+  selectedFile = apk.files[0];
+
+  document.getElementById("error").textContent = "";
+  document.getElementById("result").style.display = "none";
+
+  if (!selectedFile) return;
+
+  if (!selectedFile.name.toLowerCase().endsWith(".apk")) {
+    selectedFile = null;
+    apk.value = "";
+    document.getElementById("filename").textContent = "";
+    document.getElementById("error").textContent =
+      "Only APK files are allowed.";
+    return;
+  }
+
+  document.getElementById("filename").textContent =
+    "Selected: " + selectedFile.name;
+};
+
+upload.onclick = async () => {
+  if (!selectedFile) {
+    document.getElementById("error").textContent =
+      "Please select an APK file.";
+    return;
+  }
+
+  if (SUPABASE_URL.includes("YOUR_") ||
+      SUPABASE_KEY.includes("YOUR_")) {
+    document.getElementById("error").textContent =
+      "Configure your Supabase URL and API key first.";
+    return;
+  }
+
+  upload.disabled = true;
+  document.getElementById("error").textContent = "";
+  document.getElementById("result").style.display = "none";
+  document.getElementById("progress").style.display = "block";
+  document.getElementById("status").textContent = "Uploading APK...";
+
+  const path = Date.now() + "-" +
+    crypto.randomUUID() + "-" +
+    selectedFile.name;
+
+  try {
+    const { data, error } = await db.storage
+      .from(BUCKET)
+      .upload(path, selectedFile, {
+        contentType: "application/vnd.android.package-archive",
+        upsert: false
       });
-      document.getElementById('tab-gh').classList.toggle('hide', name !== 'gh');
-      document.getElementById('tab-drive').classList.toggle('hide', name !== 'drive');
-    }
 
-    function setStatus(id, msg, type = '') {
-      const el = document.getElementById(id);
-      el.textContent = msg;
-      el.className = 'status ' + type;
-    }
+    if (error) throw error;
 
-    function copyText(id) {
-      const input = document.getElementById(id);
-      input.select();
-      navigator.clipboard.writeText(input.value);
-      alert('লিংক কপি হয়েছে!');
-    }
+    const { data: publicData } = db.storage
+      .from(BUCKET)
+      .getPublicUrl(data.path);
 
-    async function uploadToGitHub() {
-      const repo = document.getElementById('gh-repo').value.trim();
-      const tag = document.getElementById('gh-tag').value.trim();
-      const token = document.getElementById('gh-token').value.trim();
-      const fileInput = document.getElementById('apk-file');
-      const file = fileInput.files[0];
-      const btn = document.getElementById('gh-btn');
+    const url = new URL(publicData.publicUrl);
+    url.searchParams.set("download", selectedFile.name);
 
-      if (!repo.includes('/') || !tag || !token || !file) {
-        setStatus('gh-status', 'সবগুলো ঘর পূরণ করুন এবং APK ফাইল সিলেক্ট করুন।', 'err');
-        return;
-      }
+    directLink = url.toString();
 
-      btn.disabled = true;
-      document.getElementById('gh-result').classList.remove('show');
-      setStatus('gh-status', 'Release চেক / তৈরি করা হচ্ছে...');
+    document.getElementById("link").value = directLink;
+    document.getElementById("bar").style.width = "100%";
+    document.getElementById("status").textContent = "Upload complete!";
+    document.getElementById("result").style.display = "block";
 
-      const headers = {
-        'Authorization': `Bearer ${token}`,
-        'Accept': 'application/vnd.github+json'
-      };
+  } catch (err) {
+    document.getElementById("error").textContent =
+      err.message || "Upload failed.";
+    document.getElementById("status").textContent = "";
+  } finally {
+    upload.disabled = false;
+  }
+};
 
-      try {
-        // আগে থেকে ট্যাগ থাকলে সেটি ব্যবহার করবে, না থাকলে নতুন Release তৈরি করবে
-        let relRes = await fetch(`https://api.github.com/repos/${repo}/releases/tags/${encodeURIComponent(tag)}`, { headers });
-        let release;
+document.getElementById("copy").onclick = async () => {
+  if (!directLink) return;
 
-        if (relRes.status === 404) {
-          relRes = await fetch(`https://api.github.com/repos/${repo}/releases`, {
-            method: 'POST',
-            headers: { ...headers, 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              tag_name: tag,
-              name: `App Release ${tag}`,
-              draft: false,
-              prerelease: false
-            })
-          });
-        }
+  try {
+    await navigator.clipboard.writeText(directLink);
+    document.getElementById("copy").textContent = "✓ Copied!";
+  } catch {
+    const input = document.getElementById("link");
+    input.select();
+    document.execCommand("copy");
+    document.getElementById("copy").textContent = "✓ Copied!";
+  }
+};
 
-        if (!relRes.ok) {
-          const err = await relRes.json().catch(() => ({}));
-          throw new Error(err.message || 'Release তৈরি করতে ব্যর্থ হয়েছে।');
-        }
+document.getElementById("download").onclick = () => {
+  if (directLink) window.location.href = directLink;
+};
+</script>
 
-        release = await relRes.json();
-        const safeName = file.name.replace(/\s+/g, '-');
-        const uploadBase = release.upload_url.split('{')[0];
-
-        setStatus('gh-status', `APK আপলোড হচ্ছে (${(file.size / (1024 * 1024)).toFixed(1)} MB)... একটু অপেক্ষা করুন।`);
-
-        const upRes = await fetch(`${uploadBase}?name=${encodeURIComponent(safeName)}`, {
-          method: 'POST',
-          headers: {
-            ...headers,
-            'Content-Type': 'application/vnd.android.package-archive'
-          },
-          body: file
-        });
-
-        if (!upRes.ok) {
-          const err = await upRes.json().catch(() => ({}));
-          throw new Error(err.message || 'ফাইল আপলোড ব্যর্থ হয়েছে (একই নামের ফাইল আগে থাকলে Tag নাম বদলান)।');
-        }
-
-        const asset = await upRes.json();
-        const downloadUrl = asset.browser_download_url;
-
-        document.getElementById('gh-url').value = downloadUrl;
-        document.getElementById('gh-test').href = downloadUrl;
-        document.getElementById('gh-result').classList.add('show');
-        setStatus('gh-status', 'সফলভাবে আপলোড হয়েছে!', 'ok');
-      } catch (e) {
-        setStatus('gh-status', 'সমস্যা: ' + e.message, 'err');
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    function convertDrive() {
-      const raw = document.getElementById('drive-input').value.trim();
-      const match = raw.match(/\/d\/([a-zA-Z0-9_-]+)/) || raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-
-      if (!match) {
-        setStatus('drive-status', 'সঠিক Google Drive শেয়ার লিংক দিন।', 'err');
-        document.getElementById('drive-result').classList.remove('show');
-        return;
-      }
-
-      const fileId = match[1];
-      const directUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
-
-      document.getElementById('drive-url').value = directUrl;
-      document.getElementById('drive-test').href = directUrl;
-      document.getElementById('drive-result').classList.add('show');
-      setStatus('drive-status', 'ডাইরেক্ট লিংক তৈরি হয়েছে!', 'ok');
-    }
-  </script>
 </body>
 </html>
