@@ -1,211 +1,595 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>APK Direct Download</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FF WinArena tournament — Official APK Download</title>
+  <meta name="description" content="FF WinArena tournament অফিসিয়াল Android অ্যাপ ডাউনলোড করুন। টুর্নামেন্ট ম্যাচ, রুম আপডেট, লিডারবোর্ড ও সহজ ইনস্টলেশন গাইড।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
 
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:#080d18;color:#fff;
-  font-family:Arial,sans-serif;
-  min-height:100vh;padding:25px 15px;
-}
-.container{max-width:460px;margin:50px auto}
-h2{text-align:center;color:#62a5ff;font-size:27px}
-.subtitle{text-align:center;color:#8798b1;margin:12px 0 30px;font-size:14px}
-.card{
-  background:#111b2d;border:1px solid #263954;
-  padding:25px;border-radius:18px;
-}
-.upload{
-  border:2px dashed #42618c;border-radius:13px;
-  padding:40px 15px;text-align:center;cursor:pointer;
-}
-.upload:hover{background:#192943;border-color:#65a8ff}
-.upload .icon{font-size:45px}
-.upload h3{margin:13px 0 8px}
-.upload p{color:#899ab2;font-size:13px}
-input[type=file]{display:none}
-.filename{margin-top:15px;color:#76b3ff;font-size:13px;word-break:break-all}
-button{
-  width:100%;padding:15px;border:0;border-radius:10px;
-  margin-top:15px;font-size:15px;font-weight:bold;cursor:pointer;
-}
-.upload-btn{background:#3688ff;color:white}
-.copy-btn{background:#263d60;color:white}
-.download-btn{background:#12a878;color:white}
-button:disabled{opacity:.5;cursor:not-allowed}
-.progress{height:8px;background:#293951;border-radius:20px;margin-top:20px;overflow:hidden;display:none}
-.bar{height:100%;width:0;background:#39a4ff}
-.status{text-align:center;color:#a8bdd8;font-size:13px;margin-top:12px}
-.result{
-  display:none;margin-top:22px;padding:18px;
-  border-radius:12px;background:#102b28;
-  border:1px solid #1c6855;
-}
-.result h3{color:#4ce0a3;text-align:center;margin-bottom:15px}
-.link{
-  width:100%;padding:13px;background:#080f19;
-  color:#72b5ff;border:1px solid #36536c;
-  border-radius:8px;font-size:12px;
-}
-.error{color:#ff7777;font-size:13px;text-align:center;margin-top:15px}
-.footer{text-align:center;color:#60738e;font-size:12px;margin-top:25px}
-</style>
+  <style>
+    :root {
+      --bg: #090c12;
+      --surface: #121722;
+      --surface-2: #192030;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f6fc;
+      --muted: #98a2b3;
+      --accent: #ff6b2b;
+      --accent-hover: #ff8247;
+      --accent-glow: rgba(255, 107, 43, 0.35);
+      --green: #22c55e;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Hind Siliguri", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(255, 107, 43, 0.2), transparent 45%),
+        radial-gradient(circle at 100% 40%, rgba(225, 29, 72, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* টপ নেভিগেশন */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(9, 12, 18, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Rajdhani", "Hind Siliguri", sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff7b2e 0%, #e11d48 100%);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    /* হিরো সেকশন */
+    .hero {
+      background: linear-gradient(180deg, var(--surface) 0%, #0f141f 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .app-icon {
+      width: 98px;
+      height: 98px;
+      margin: 0 auto 18px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #ff7b2e 0%, #e11d48 100%);
+      display: grid;
+      place-items: center;
+      font-family: "Rajdhani", sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1px;
+      box-shadow: 0 14px 34px var(--accent-glow);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green);
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: "Rajdhani", "Hind Siliguri", sans-serif;
+      font-size: clamp(28px, 6vw, 42px);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 560px;
+      margin: 0 auto 26px;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 340px;
+      padding: 15px 28px;
+      background: linear-gradient(90deg, var(--accent) 0%, #f97316 100%);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px var(--accent-glow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(255, 107, 43, 0.5);
+    }
+
+    .meta-note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ইনফো গ্রিড */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 600px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 12px;
+      text-align: center;
+    }
+
+    .stat-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .stat-value { font-size: 16px; font-weight: 700; color: var(--text); }
+
+    /* সেকশন বক্স */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      margin-top: 18px;
+    }
+
+    .section h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 16px;
+    }
+
+    /* ফিচার কার্ড */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 820px) {
+      .features-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .feature-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .feature-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #ffb088;
+    }
+
+    .feature-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* লিস্ট ও স্টেপস */
+    .steps, .rules {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .steps li, .rules li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14.5px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+
+    .rule-dot {
+      flex-shrink: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 9px;
+    }
+
+    /* টেকনিক্যাল ডিটেইল টেবিল */
+    .info-table {
+      display: grid;
+      gap: 8px;
+    }
+
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .info-row span:first-child { color: var(--muted); }
+    .info-row code {
+      color: #ffb088;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+    }
+
+    /* FAQ */
+    details {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    details:last-child { margin-bottom: 0; }
+
+    summary {
+      font-weight: 600;
+      font-size: 14.5px;
+      cursor: pointer;
+    }
+
+    details p {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+
+    .support-btn {
+      display: inline-block;
+      margin-top: 14px;
+      color: #fff;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 107, 43, 0.4);
+      padding: 9px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .support-btn:hover { border-color: var(--accent); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
 </head>
-
 <body>
-<div class="container">
 
-<h2>📦 APK HOSTING</h2>
-<div class="subtitle">Upload APK & Generate Direct Download Link</div>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">
+        <span class="brand-dot">FF</span>
+        <span id="nav-app-name">FF WinArena</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">ফিচার</a>
+        <a href="#rules">নিয়মাবলি</a>
+        <a href="#install">ইনস্টল</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="nav-cta" id="nav-download-btn" href="https://appforshare.io/i/hGlrPl" target="_blank" rel="noopener noreferrer">ডাউনলোড</a>
+    </div>
+  </header>
 
-<div class="card">
+  <main class="container">
+    <!-- হিরো -->
+    <section class="hero">
+      <div class="app-icon">FF</div>
+      <div class="badge">● অফিসিয়াল APK ডাউনলোড</div>
+      <h1 id="app-name">FF WinArena tournament</h1>
+      <p class="subtitle">
+        টুর্নামেন্ট ম্যাচে জয়েন করুন, রুম আইডি ও পাসওয়ার্ড পান সাথে সাথেই, এবং আপনার Android ফোনে সহজেই অ্যাপটি ইনস্টল করুন।
+      </p>
 
-<label class="upload" for="apkFile">
-<div class="icon">📁</div>
-<h3>Upload Your APK</h3>
-<p>Select your APK file from your device</p>
-</label>
+      <a id="download-btn" class="download-btn" href="https://appforshare.io/i/hGlrPl" target="_blank" rel="noopener noreferrer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>এখনই ডাউনলোড করুন</span>
+      </a>
 
-<input type="file" id="apkFile" accept=".apk">
+      <p class="meta-note" id="meta-note">ভার্সন 9.8 • 36 MB • Android 7.0+</p>
+    </section>
 
-<div class="filename" id="filename"></div>
+    <!-- অ্যাপের সংক্ষিপ্ত তথ্য -->
+    <section class="stats-grid" aria-label="অ্যাপের তথ্য">
+      <div class="stat-card">
+        <div class="stat-label">ভার্সন</div>
+        <div class="stat-value" id="app-version">9.8</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">ফাইল সাইজ</div>
+        <div class="stat-value" id="app-size">36 MB</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">প্রয়োজনীয় OS</div>
+        <div class="stat-value" id="app-os">Android 7.0+</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">ফরম্যাট</div>
+        <div class="stat-value">APK</div>
+      </div>
+    </section>
 
-<button class="upload-btn" id="uploadBtn" disabled>
-⬆ UPLOAD APK
-</button>
+    <!-- অ্যাপে কী কী থাকবে -->
+    <section class="section" id="features">
+      <h2>অ্যাপে কী কী থাকবে</h2>
+      <p class="section-desc">টুর্নামেন্ট প্লেয়ারদের জন্য প্রয়োজনীয় সব ফিচার এক জায়গায়।</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>দৈনিক টুর্নামেন্ট ম্যাচ</h3>
+          <p>নিয়মিত নতুন ম্যাচের তালিকা ও সময়সূচি দেখে সহজেই রেজিস্ট্রেশন করুন।</p>
+        </div>
+        <div class="feature-card">
+          <h3>Solo / Duo / Squad</h3>
+          <p>পছন্দমতো একক বা টিম নিয়ে বিভিন্ন ক্যাটাগরির ম্যাচে অংশগ্রহণ করুন।</p>
+        </div>
+        <div class="feature-card">
+          <h3>রুম আইডি ও পাসওয়ার্ড</h3>
+          <p>ম্যাচ শুরুর আগে অ্যাপের ভেতরই রুম আইডি ও পাসওয়ার্ডের আপডেট পেয়ে যাবেন।</p>
+        </div>
+        <div class="feature-card">
+          <h3>রেজাল্ট ও লিডারবোর্ড</h3>
+          <p>ম্যাচ শেষে ফলাফল, কিল ও র‍্যাঙ্কিং সহজেই চেক করতে পারবেন।</p>
+        </div>
+        <div class="feature-card">
+          <h3>পুশ নোটিফিকেশন</h3>
+          <p>নতুন ম্যাচ, রুম টাইম বা গুরুত্বপূর্ণ ঘোষণা সাথে সাথে নোটিফিকেশনে জানুন।</p>
+        </div>
+        <div class="feature-card">
+          <h3>ইন-অ্যাপ চ্যাট ও সাপোর্ট</h3>
+          <p>কোনো সমস্যা হলে দ্রুত অ্যাডমিন বা সাপোর্ট টিমের সাথে যোগাযোগ করুন।</p>
+        </div>
+      </div>
+    </section>
 
-<div class="progress" id="progress">
-<div class="bar" id="bar"></div>
-</div>
+    <!-- টুর্নামেন্ট নিয়মাবলি -->
+    <section class="section" id="rules">
+      <h2>টুর্নামেন্টের সাধারণ নিয়মাবলি</h2>
+      <ul class="rules">
+        <li><span class="rule-dot"></span><div>অবশ্যই নিজের সঠিক গেম নাম ও UID ব্যবহার করে ম্যাচে জয়েন করতে হবে।</div></li>
+        <li><span class="rule-dot"></span><div>যেকোনো ধরনের হ্যাক, চিট বা থার্ড-পার্টি টুল ব্যবহার সম্পূর্ণ নিষিদ্ধ—ধরা পড়লে আইডি ব্যান হতে পারে।</div></li>
+        <li><span class="rule-dot"></span><div>রুম আইডি ও পাসওয়ার্ড পাওয়ার পর নির্ধারিত সময়ের আগেই রুমে প্রবেশ করুন।</div></li>
+        <li><span class="rule-dot"></span><div>রুম আইডি বা পাসওয়ার্ড অন্য কারও সাথে শেয়ার করা যাবে না।</div></li>
+      </ul>
+    </section>
 
-<div class="status" id="status"></div>
-<div class="error" id="error"></div>
+    <!-- ইনস্টল করার নিয়ম -->
+    <section class="section" id="install">
+      <h2>ইনস্টল করার নিয়ম</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <div>উপরের <strong>এখনই ডাউনলোড করুন</strong> বাটনে ক্লিক করে APK ফাইলটি ডাউনলোড করুন।</div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>ডাউনলোড শেষ হলে ফাইলে ট্যাপ করে <strong>Install</strong> দিন। অনুমতি চাইলে ব্রাউজারের জন্য <em>Allow from this source</em> চালু করুন।</div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>ইনস্টল সম্পন্ন হলে অ্যাপটি ওপেন করে আপনার অ্যাকাউন্টে লগইন করুন।</div>
+        </li>
+      </ol>
+    </section>
 
-<div class="result" id="result">
-<h3>✓ APK UPLOADED SUCCESSFULLY</h3>
-<input class="link" id="link" readonly>
-<button class="copy-btn" id="copyBtn">📋 COPY DIRECT LINK</button>
-<button class="download-btn" id="downloadBtn">⬇ DOWNLOAD APK</button>
-</div>
+    <!-- অ্যাপ ডিটেইল -->
+    <section class="section">
+      <h2>অ্যাপের প্রযুক্তিগত তথ্য</h2>
+      <div class="info-table">
+        <div class="info-row"><span>অ্যাপের নাম</span><strong id="detail-name">FF WinArena tournament</strong></div>
+        <div class="info-row"><span>প্যাকেজ নেম</span><code id="app-package">ff.winarena.tournament</code></div>
+        <div class="info-row"><span>ভার্সন</span><strong id="detail-version">9.8</strong></div>
+        <div class="info-row"><span>সাইজ</span><strong id="detail-size">36 MB</strong></div>
+        <div class="info-row"><span>সাপোর্টেড Android</span><strong id="detail-os">Android 7.0 বা তার উপরের ভার্সন</strong></div>
+      </div>
+      <a id="support-link" class="support-btn" href="#" target="_blank" rel="noopener noreferrer">সাপোর্টে যোগাযোগ করুন</a>
+    </section>
 
-</div>
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <h2>সচরাচর জিজ্ঞাসা (FAQ)</h2>
+      <details>
+        <summary>অ্যাপটি কি সম্পূর্ণ ফ্রি ডাউনলোড?</summary>
+        <p>হ্যাঁ, APK ফাইলটি ডাউনলোড ও ইনস্টল করা সম্পূর্ণ ফ্রি।</p>
+      </details>
+      <details>
+        <summary>ইনস্টল করার সময় "Unknown source" ওয়ার্নিং দেখালে কী করব?</summary>
+        <p>Play Store-এর বাইরে থেকে APK ইনস্টল করার সময় Android এই অনুমতিটি চায়। Settings থেকে ব্রাউজারের জন্য অনুমতি চালু করলেই ইনস্টল হয়ে যাবে।</p>
+      </details>
+      <details>
+        <summary>পুরোনো ভার্সন থাকলে কীভাবে আপডেট করব?</summary>
+        <p>নতুন APK ডাউনলোড করে সরাসরি ইনস্টল দিন। সমস্যা হলে পুরোনোটি আনইনস্টল করে নতুনটি ইনস্টল করুন।</p>
+      </details>
+    </section>
 
-<div class="footer">Powered by Supabase Storage</div>
-</div>
+    <footer>
+      © <span id="year"></span> <span id="footer-app-name">FF WinArena tournament</span>. সর্বস্বত্ব সংরক্ষিত।
+    </footer>
+  </main>
 
-<script>
-// SUPABASE CONFIGURATION
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
-const BUCKET = "uploads";
+  <script>
+    /* =====================================================================
+       👇 শুধু এই অংশে আপনার লিংক বা তথ্য বদলাতে পারবেন
+       ===================================================================== */
+    const APP_CONFIG = {
+      DOWNLOAD_URL: "https://appforshare.io/i/hGlrPl",
+      APP_NAME: "FF WinArena tournament",
+      SHORT_NAME: "FF WinArena",
+      APP_VERSION: "9.8",
+      APP_SIZE: "36 MB",
+      APP_OS: "Android 7.0+",
+      PACKAGE_NAME: "ff.winarena.tournament",
+      // আপনার টেলিগ্রাম / হোয়াটসঅ্যাপ / ইমেইল সাপোর্ট লিংক এখানে দিন (না চাইলে "" রাখুন)
+      SUPPORT_URL: ""
+    };
+    /* ===================================================================== */
 
-const supabase = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+    document.getElementById("app-name").textContent = APP_CONFIG.APP_NAME;
+    document.getElementById("nav-app-name").textContent = APP_CONFIG.SHORT_NAME;
+    document.getElementById("detail-name").textContent = APP_CONFIG.APP_NAME;
+    document.getElementById("footer-app-name").textContent = APP_CONFIG.APP_NAME;
+    document.getElementById("app-version").textContent = APP_CONFIG.APP_VERSION;
+    document.getElementById("detail-version").textContent = APP_CONFIG.APP_VERSION;
+    document.getElementById("app-size").textContent = APP_CONFIG.APP_SIZE;
+    document.getElementById("detail-size").textContent = APP_CONFIG.APP_SIZE;
+    document.getElementById("app-os").textContent = APP_CONFIG.APP_OS;
+    document.getElementById("detail-os").textContent = APP_CONFIG.APP_OS + " বা তার উপরের ভার্সন";
+    document.getElementById("app-package").textContent = APP_CONFIG.PACKAGE_NAME;
+    document.getElementById("meta-note").textContent = `ভার্সন ${APP_CONFIG.APP_VERSION} • ${APP_CONFIG.APP_SIZE} • ${APP_CONFIG.APP_OS}`;
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-const apkFile = document.getElementById("apkFile");
-const uploadBtn = document.getElementById("uploadBtn");
+    document.getElementById("download-btn").href = APP_CONFIG.DOWNLOAD_URL;
+    document.getElementById("nav-download-btn").href = APP_CONFIG.DOWNLOAD_URL;
 
-let selectedFile = null;
-let directLink = "";
-
-apkFile.addEventListener("change", () => {
-  selectedFile = apkFile.files[0];
-  document.getElementById("error").textContent = "";
-  document.getElementById("result").style.display = "none";
-
-  if (!selectedFile) return;
-
-  if (!selectedFile.name.toLowerCase().endsWith(".apk")) {
-    selectedFile = null;
-    apkFile.value = "";
-    document.getElementById("filename").textContent = "";
-    document.getElementById("error").textContent = "Only APK files allowed!";
-    uploadBtn.disabled = true;
-    return;
-  }
-
-  document.getElementById("filename").textContent =
-    "Selected: " + selectedFile.name;
-
-  uploadBtn.disabled = false;
-});
-
-uploadBtn.addEventListener("click", async () => {
-  if (!selectedFile) return;
-
-  if (SUPABASE_URL.includes("YOUR_") || SUPABASE_KEY.includes("YOUR_")) {
-    document.getElementById("error").textContent =
-      "Please configure Supabase URL and Key.";
-    return;
-  }
-
-  uploadBtn.disabled = true;
-  document.getElementById("error").textContent = "";
-  document.getElementById("result").style.display = "none";
-  document.getElementById("progress").style.display = "block";
-  document.getElementById("status").textContent = "Uploading APK...";
-
-  const path = Date.now() + "-" +
-    crypto.randomUUID() + "-" + selectedFile.name;
-
-  try {
-    // Upload file
-    const { data, error } = await supabase.storage
-      .from(BUCKET)
-      .upload(path, selectedFile, {
-        contentType: "application/vnd.android.package-archive",
-        upsert: false
-      });
-
-    if (error) throw error;
-
-    // Generate direct public URL
-    const { data: publicData } = supabase.storage
-      .from(BUCKET)
-      .getPublicUrl(data.path);
-
-    const url = new URL(publicData.publicUrl);
-    url.searchParams.set("download", selectedFile.name);
-
-    directLink = url.toString();
-
-    document.getElementById("link").value = directLink;
-    document.getElementById("bar").style.width = "100%";
-    document.getElementById("status").textContent = "Upload Complete!";
-    document.getElementById("result").style.display = "block";
-
-  } catch (err) {
-    document.getElementById("error").textContent =
-      err.message || "Upload failed!";
-    document.getElementById("status").textContent = "";
-  }
-
-  uploadBtn.disabled = false;
-});
-
-document.getElementById("copyBtn").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(directLink);
-    document.getElementById("copyBtn").textContent = "✓ COPIED!";
-  } catch {
-    const input = document.getElementById("link");
-    input.select();
-    document.execCommand("copy");
-    document.getElementById("copyBtn").textContent = "✓ COPIED!";
-  }
-});
-
-document.getElementById("downloadBtn").addEventListener("click", () => {
-  if (directLink) window.location.href = directLink;
-});
-</script>
+    const supportBtn = document.getElementById("support-link");
+    if (!APP_CONFIG.SUPPORT_URL) {
+      supportBtn.style.display = "none";
+    } else {
+      supportBtn.href = APP_CONFIG.SUPPORT_URL;
+    }
+  </script>
 </body>
 </html>
